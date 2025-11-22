@@ -33,11 +33,25 @@ public class MainViewModel : ObservableObject
         StartCommand = new RelayCommand(ExecuteStart, CanExecuteStart);
         PauseCommand = new RelayCommand(ExecutePause, CanExecutePause);
         ResetCommand = new RelayCommand(ExecuteReset);
+        // NEW: Initialize the Toggle Command
+        ToggleCommand = new RelayCommand(ExecuteToggle);
     }
 
     // --- Properties ---
 
-    // Inside MainViewModel class...
+    public RelayCommand ToggleCommand { get; }
+
+    private void ExecuteToggle(object? parameter)
+    {
+        if (_isRunning)
+        {
+            ExecutePause(null);
+        }
+        else
+        {
+            ExecuteStart(null);
+        }
+    }
 
     private bool _isAlwaysOnTop = true; // Default to true
 

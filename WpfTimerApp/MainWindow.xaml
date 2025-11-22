@@ -13,13 +13,11 @@
         Topmost="{Binding IsAlwaysOnTop}"
         MouseDown="Window_MouseDown">
 
-    <!-- KEYBOARD SHORTCUTS SETUP -->
+    <!-- KEYBOARD SHORTCUTS -->
     <Window.InputBindings>
-        <!-- Press ENTER to Start -->
-        <KeyBinding Key="Enter" Command="{Binding StartCommand}" />
-        <!-- Press SPACE to Pause -->
-        <KeyBinding Key="Space" Command="{Binding PauseCommand}" />
-        <!-- Press ESC to Reset -->
+        <!-- Space acts as a Toggle (Play/Pause) -->
+        <KeyBinding Key="Space" Command="{Binding ToggleCommand}" />
+        <!-- Esc resets the timer -->
         <KeyBinding Key="Esc" Command="{Binding ResetCommand}" />
     </Window.InputBindings>
 
@@ -31,14 +29,11 @@
         <Grid Margin="5">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
-                <!-- Top Bar -->
                 <RowDefinition Height="*"/>
-                <!-- Timer -->
                 <RowDefinition Height="Auto"/>
-                <!-- Controls -->
             </Grid.RowDefinitions>
 
-            <!-- 1. Top Row: Pin | Inputs | Close -->
+            <!-- 1. Top Row -->
             <Grid Grid.Row="0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -46,7 +41,6 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Pin Button -->
                 <ToggleButton Grid.Column="0" 
                               IsChecked="{Binding IsAlwaysOnTop}"
                               Content="📌"
@@ -56,18 +50,18 @@
                               BorderThickness="0"
                               ToolTip="Toggle Always on Top"/>
 
-                <!-- Inputs -->
                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBox Text="{Binding InputMinutes}" Width="22" FontSize="11" 
+                    <TextBox Text="{Binding InputMinutes, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="22" FontSize="11" 
                              BorderThickness="0,0,0,1" Background="Transparent" 
                              HorizontalContentAlignment="Center" ToolTip="Minutes"/>
                     <TextBlock Text=":" Margin="1,0" FontWeight="Bold" VerticalAlignment="Center"/>
-                    <TextBox Text="{Binding InputSeconds}" Width="22" FontSize="11" 
+                    <TextBox Text="{Binding InputSeconds, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="22" FontSize="11" 
                              BorderThickness="0,0,0,1" Background="Transparent" 
                              HorizontalContentAlignment="Center" ToolTip="Seconds"/>
                 </StackPanel>
 
-                <!-- Close Button -->
                 <Button Grid.Column="2" 
                         Content="✕" 
                         Click="CloseApp_Click"
@@ -87,24 +81,24 @@
                            Foreground="#333"/>
             </Viewbox>
 
-            <!-- 3. Compact Controls -->
+            <!-- 3. Controls -->
             <UniformGrid Grid.Row="2" Rows="1" Columns="3" Margin="0,0,0,2">
-                <!-- Start (Play) -->
+                <!-- START -->
                 <Button Command="{Binding StartCommand}" 
                         Content="▶" 
-                        ToolTip="Start (Enter)"
+                        ToolTip="Start (Space)" 
                         Margin="2" Padding="0,2" Background="#E0FFE0" BorderBrush="#AADDAA"/>
 
-                <!-- Pause -->
+                <!-- PAUSE -->
                 <Button Command="{Binding PauseCommand}" 
                         Content="⏸" 
-                        ToolTip="Pause (Space)"
+                        ToolTip="Pause (Space)" 
                         Margin="2" Padding="0,2" Background="#FFFFE0" BorderBrush="#DDDDAA"/>
 
-                <!-- Reset -->
+                <!-- RESET -->
                 <Button Command="{Binding ResetCommand}" 
                         Content="↺" 
-                        ToolTip="Reset (Esc)"
+                        ToolTip="Reset (Esc)" 
                         Margin="2" Padding="0,2" Background="#FFE0E0" BorderBrush="#DDAAAA"/>
             </UniformGrid>
         </Grid>
