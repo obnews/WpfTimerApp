@@ -1,0 +1,112 @@
+﻿<Window x:Class="WpfTimerApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:WpfTimerApp"
+        
+        Title="Timer" 
+        Height="130" Width="140"
+        WindowStyle="None" 
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Topmost="{Binding IsAlwaysOnTop}"
+        MouseDown="Window_MouseDown">
+
+    <!-- KEYBOARD SHORTCUTS SETUP -->
+    <Window.InputBindings>
+        <!-- Press ENTER to Start -->
+        <KeyBinding Key="Enter" Command="{Binding StartCommand}" />
+        <!-- Press SPACE to Pause -->
+        <KeyBinding Key="Space" Command="{Binding PauseCommand}" />
+        <!-- Press ESC to Reset -->
+        <KeyBinding Key="Esc" Command="{Binding ResetCommand}" />
+    </Window.InputBindings>
+
+    <Border Background="#F5F5F5" 
+            CornerRadius="10" 
+            BorderBrush="#DDDDDD" 
+            BorderThickness="1">
+
+        <Grid Margin="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- Top Bar -->
+                <RowDefinition Height="*"/>
+                <!-- Timer -->
+                <RowDefinition Height="Auto"/>
+                <!-- Controls -->
+            </Grid.RowDefinitions>
+
+            <!-- 1. Top Row: Pin | Inputs | Close -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Pin Button -->
+                <ToggleButton Grid.Column="0" 
+                              IsChecked="{Binding IsAlwaysOnTop}"
+                              Content="📌"
+                              FontSize="10"
+                              Width="20" Height="20"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              ToolTip="Toggle Always on Top"/>
+
+                <!-- Inputs -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBox Text="{Binding InputMinutes}" Width="22" FontSize="11" 
+                             BorderThickness="0,0,0,1" Background="Transparent" 
+                             HorizontalContentAlignment="Center" ToolTip="Minutes"/>
+                    <TextBlock Text=":" Margin="1,0" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <TextBox Text="{Binding InputSeconds}" Width="22" FontSize="11" 
+                             BorderThickness="0,0,0,1" Background="Transparent" 
+                             HorizontalContentAlignment="Center" ToolTip="Seconds"/>
+                </StackPanel>
+
+                <!-- Close Button -->
+                <Button Grid.Column="2" 
+                        Content="✕" 
+                        Click="CloseApp_Click"
+                        FontSize="10"
+                        Width="20" Height="20"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Foreground="#AA0000"
+                        ToolTip="Close"/>
+            </Grid>
+
+            <!-- 2. Big Timer -->
+            <Viewbox Grid.Row="1" Margin="0,5">
+                <TextBlock Text="{Binding DisplayTime}" 
+                           FontFamily="Consolas, Courier New, Monospace" 
+                           FontWeight="Bold" 
+                           Foreground="#333"/>
+            </Viewbox>
+
+            <!-- 3. Compact Controls -->
+            <UniformGrid Grid.Row="2" Rows="1" Columns="3" Margin="0,0,0,2">
+                <!-- Start (Play) -->
+                <Button Command="{Binding StartCommand}" 
+                        Content="▶" 
+                        ToolTip="Start (Enter)"
+                        Margin="2" Padding="0,2" Background="#E0FFE0" BorderBrush="#AADDAA"/>
+
+                <!-- Pause -->
+                <Button Command="{Binding PauseCommand}" 
+                        Content="⏸" 
+                        ToolTip="Pause (Space)"
+                        Margin="2" Padding="0,2" Background="#FFFFE0" BorderBrush="#DDDDAA"/>
+
+                <!-- Reset -->
+                <Button Command="{Binding ResetCommand}" 
+                        Content="↺" 
+                        ToolTip="Reset (Esc)"
+                        Margin="2" Padding="0,2" Background="#FFE0E0" BorderBrush="#DDAAAA"/>
+            </UniformGrid>
+        </Grid>
+    </Border>
+</Window>
